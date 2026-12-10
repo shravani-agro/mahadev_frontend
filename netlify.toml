@@ -1,0 +1,9 @@
+# Netlify build settings for this TanStack Start app.
+# The adapter plugin (@netlify/vite-plugin-tanstack-start) writes the server
+# function, and the browser assets go to dist/client.
+[build]
+  command = "vite build"
+  publish = "dist/client"
+
+[build.environment]
+  NODE_VERSION = "22"
