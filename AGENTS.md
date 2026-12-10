@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Homepage structure
+- Keep the single-page dashboard's reusable presentation sections in `src/routes/index.tsx` and semantic design tokens in `src/styles.css` to preserve the existing file-route model without adding unnecessary page layers.
