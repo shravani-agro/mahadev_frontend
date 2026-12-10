@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import {
-  ArrowRight,
   BarChart3,
   CalendarDays,
   Download,
@@ -18,7 +17,6 @@ import {
   Moon,
   PhoneCall,
   RotateCcw,
-  Smartphone,
   ShieldCheck,
   Sparkles,
   Star,
@@ -459,6 +457,7 @@ function HomePage() {
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-deep/95 via-brand-deep/75 to-brand-deep/10" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-deep/80 via-transparent to-brand-deep/5 md:from-transparent" />
+        <div className="absolute inset-0 -z-10 bg-brand-deep/40 md:hidden" />
         <div
           className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
           aria-hidden="true"
@@ -1173,6 +1172,12 @@ function HomePage() {
                   question: "Which markets are covered?",
                   answer:
                     "All active regular markets, the starline sessions, and the hourly jackpot board. The market board lists open and close times for each one.",
+                },
+                {
+                  question: "How do I get the app?",
+                  answer: appDownloadUrl
+                    ? "Tap any Download App button. The file downloads straight to your phone."
+                    : "Use a Download App button. The app file will be published there soon.",
                 },
                 {
                   question: "How do I contact support?",
