@@ -50,21 +50,9 @@ IMPORTANT: Build the entire homepage now. Use one consistent design system. No u
 
 Do not ask questions. Do not generate lengthy explanations. Implement the complete frontend and check for responsive layout and build errors. Avoid changing unrelated files.
 
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://mahadev-golden-game-hub.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/6be022c4-9afd-48b2-818b-b89281979062).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
 git clone <this-repository-url>
@@ -72,3 +60,15 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Live data
+
+The dashboard reads market results, charts, winners and game rates from the
+result API. Set `VITE_API_BASE` to use another API host. The default host is
+`https://backend.dpsara777.com/api`.
+
+Data is fetched in a server function (`src/lib/matka-api.ts`), so the browser
+never calls the API directly. The page refreshes every 30 seconds.
+
+Set `VITE_APP_DOWNLOAD_URL` to the public link of the app file (APK). Every
+Download App button uses it. Until it is set, the button shows a short notice.
