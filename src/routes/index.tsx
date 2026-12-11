@@ -563,7 +563,7 @@ function HomePage() {
                 size="lg"
                 className="btn-shine h-12 bg-gradient-to-r from-brand-gold via-amber-300 to-brand-gold px-5 font-bold text-brand-deep shadow-gold hover:brightness-105"
               >
-                <a href={appDownloadUrl || "#download"} onClick={handleDownload}>
+                <a href={appDownloadUrl || "https://github.com/shravani-agro/mahadev_frontend/releases/latest/download/mahadev.apk"} onClick={handleDownload}>
                   <Download aria-hidden="true" /> Download App
                 </a>
               </Button>
@@ -665,15 +665,14 @@ function HomePage() {
                 className="flex min-w-0 items-center gap-3 rounded-lg border-b border-border/60 px-2 py-3 transition-colors last:border-0 hover:bg-accent/40 sm:even:border-b-0"
               >
                 <span
-                  className={`grid size-8 shrink-0 place-items-center rounded-full text-[11px] font-bold tabular-nums ${
-                    winner.rank === 1
+                  className={`grid size-8 shrink-0 place-items-center rounded-full text-[11px] font-bold tabular-nums ${winner.rank === 1
                       ? "bg-gradient-to-br from-brand-gold to-amber-200 text-brand-deep shadow-gold"
                       : winner.rank === 2
                         ? "bg-gradient-to-br from-slate-300 to-slate-100 text-brand-deep"
                         : winner.rank === 3
                           ? "bg-gradient-to-br from-amber-600/70 to-amber-400 text-brand-deep"
                           : "bg-muted text-muted-foreground"
-                  }`}
+                    }`}
                 >
                   {winner.rank}
                 </span>
@@ -740,9 +739,8 @@ function HomePage() {
               {rates.map((row, index) => (
                 <div
                   key={row.key}
-                  className={`flex items-center justify-between gap-3 rounded-lg border-b border-border/60 px-2 py-2.5 transition-colors last:border-b-0 hover:bg-accent/40 ${
-                    index < 3 ? "bg-brand-gold/5" : ""
-                  }`}
+                  className={`flex items-center justify-between gap-3 rounded-lg border-b border-border/60 px-2 py-2.5 transition-colors last:border-b-0 hover:bg-accent/40 ${index < 3 ? "bg-brand-gold/5" : ""
+                    }`}
                 >
                   <span className="text-sm font-semibold text-card-foreground">{row.name}</span>
                   <span className="shrink-0 rounded-md bg-accent/60 px-2 py-0.5 text-sm font-bold tabular-nums text-brand-brown">
@@ -789,11 +787,10 @@ function HomePage() {
                 variant={marketFilter === filter ? "default" : "outline"}
                 aria-pressed={marketFilter === filter}
                 onClick={() => setMarketFilter(filter)}
-                className={`h-9 shrink-0 px-4 ${
-                  marketFilter === filter
+                className={`h-9 shrink-0 px-4 ${marketFilter === filter
                     ? "bg-primary text-primary-foreground"
                     : "border-border bg-card text-foreground hover:bg-accent"
-                }`}
+                  }`}
               >
                 {label}
               </Button>
@@ -806,11 +803,10 @@ function HomePage() {
               return (
                 <article
                   key={market.id}
-                  className={`gold-hairline lift card-rise flex flex-col rounded-xl border bg-card p-4 shadow-premium ${
-                    status.tone === "open"
+                  className={`gold-hairline lift card-rise flex flex-col rounded-xl border bg-card p-4 shadow-premium ${status.tone === "open"
                       ? "border-emerald-300/70 ring-1 ring-emerald-200/50"
                       : "border-border/80"
-                  }`}
+                    }`}
                   style={{ animationDelay: "80ms" }}
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -889,11 +885,10 @@ function HomePage() {
               {(starline?.schedules ?? []).map((session) => (
                 <article
                   key={session.id}
-                  className={`card-rise rounded-xl border p-4 transition-colors ${
-                    session.result
+                  className={`card-rise rounded-xl border p-4 transition-colors ${session.result
                       ? "border-brand-gold/45 bg-brand-brown/80 shadow-gold"
                       : "border-brand-gold/15 bg-brand-brown/40"
-                  }`}
+                    }`}
                 >
                   <span className="mb-3 grid size-8 place-items-center rounded-lg bg-gradient-to-br from-brand-gold/25 to-transparent text-brand-gold ring-1 ring-brand-gold/20">
                     <Sparkles className="size-4" aria-hidden="true" />
@@ -905,9 +900,8 @@ function HomePage() {
                     Result {formatTime(session.result_time)}
                   </p>
                   <p
-                    className={`mt-3 font-display text-lg font-bold tracking-wider ${
-                      session.result ? "text-brand-gold" : "text-brand-cream/40"
-                    }`}
+                    className={`mt-3 font-display text-lg font-bold tracking-wider ${session.result ? "text-brand-gold" : "text-brand-cream/40"
+                      }`}
                   >
                     {session.result ?? "Awaited"}
                   </p>
@@ -994,9 +988,8 @@ function HomePage() {
                 {session.session_label}
               </p>
               <p
-                className={`mt-2 font-display text-base font-bold ${
-                  session.result ? "text-brand-brown" : "text-muted-foreground/50"
-                }`}
+                className={`mt-2 font-display text-base font-bold ${session.result ? "text-brand-brown" : "text-muted-foreground/50"
+                  }`}
               >
                 {session.result ?? "—"}
               </p>
@@ -1063,11 +1056,10 @@ function HomePage() {
                     aria-selected={activeChart === tab.id}
                     size="sm"
                     onClick={() => setActiveChart(tab.id)}
-                    className={`h-9 shrink-0 px-3 ${
-                      activeChart === tab.id
+                    className={`h-9 shrink-0 px-3 ${activeChart === tab.id
                         ? "bg-brand-gold text-brand-deep hover:bg-brand-gold/90"
                         : "border border-brand-cream/25 bg-transparent text-brand-cream hover:bg-brand-cream/10"
-                    }`}
+                      }`}
                   >
                     {tab.label}
                   </Button>
@@ -1135,11 +1127,10 @@ function HomePage() {
                       {activeChart !== "pana" ? (
                         <td className="px-4 py-4 sm:px-5">
                           <span
-                            className={`inline-flex min-w-9 justify-center rounded px-1.5 py-0.5 font-display text-sm font-bold tracking-wider ${
-                              isRedJodi(row.jodi)
+                            className={`inline-flex min-w-9 justify-center rounded px-1.5 py-0.5 font-display text-sm font-bold tracking-wider ${isRedJodi(row.jodi)
                                 ? "bg-rose-500/20 text-rose-300"
                                 : "text-brand-cream"
-                            }`}
+                              }`}
                           >
                             {row.jodi || "—"}
                           </span>
