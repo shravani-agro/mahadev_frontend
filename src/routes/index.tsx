@@ -28,6 +28,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { AppThemeShowcase } from "@/components/AppThemeShowcase";
 import { Button } from "@/components/ui/button";
 import mahadevHero from "@/assets/mahadev-hero.png";
 import { getDashboard } from "@/lib/matka-api";
@@ -620,12 +621,18 @@ function HomePage() {
           </div>
         </div>
         <a
-          href="#features"
+          href="#app-preview"
           className="absolute bottom-5 right-5 hidden items-center gap-2 text-xs font-medium text-brand-cream/60 transition-colors hover:text-brand-gold sm:flex"
         >
-          Explore dashboard <ChevronRight className="size-4" aria-hidden="true" />
+          Preview app &amp; dashboard <ChevronRight className="size-4" aria-hidden="true" />
         </a>
       </section>
+
+      <AppThemeShowcase
+        appDownloadUrl={appDownloadUrl}
+        onDownload={handleDownload}
+        appNotice={appNotice}
+      />
 
       <section id="features" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <h2 className="sr-only">Why players use MAHADEV777 for live matka results</h2>
