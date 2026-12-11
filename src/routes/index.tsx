@@ -32,6 +32,20 @@ import { Button } from "@/components/ui/button";
 import mahadevHero from "@/assets/mahadev-hero.png";
 import { getDashboard } from "@/lib/matka-api";
 import {
+  APP_DOWNLOAD_URL,
+  OG_IMAGE,
+  OG_IMAGE_ALT,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_WIDTH,
+  SITE_DESCRIPTION,
+  SITE_KEYWORDS,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+  faqItems,
+  structuredData,
+} from "@/lib/seo";
+import {
   callLink,
   displayRates,
   formatDate,
@@ -53,20 +67,46 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "MAHADEV777 | Live Matka Results & Market Dashboard" },
+      { title: SITE_TITLE },
+      { name: "description", content: SITE_DESCRIPTION },
+      { name: "keywords", content: SITE_KEYWORDS },
       {
-        name: "description",
-        content:
-          "Live market results, jodi and pana charts, starline sessions and official game rates — updated all day on MAHADEV777.",
+        name: "robots",
+        content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       },
-      { property: "og:title", content: "MAHADEV777 | Live Matka Results & Market Dashboard" },
-      {
-        property: "og:description",
-        content:
-          "Live market results, jodi and pana charts, starline sessions and official game rates.",
-      },
+      { name: "author", content: SITE_NAME },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: SITE_NAME },
+      { property: "og:locale", content: "en_IN" },
+      { property: "og:url", content: `${SITE_URL}/` },
+      { property: "og:title", content: SITE_TITLE },
+      { property: "og:description", content: SITE_DESCRIPTION },
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: OG_IMAGE_WIDTH },
+      { property: "og:image:height", content: OG_IMAGE_HEIGHT },
+      { property: "og:image:alt", content: OG_IMAGE_ALT },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: SITE_TITLE },
+      { name: "twitter:description", content: SITE_DESCRIPTION },
+      { name: "twitter:image", content: OG_IMAGE },
+      { name: "twitter:image:alt", content: OG_IMAGE_ALT },
+    ],
+    links: [
+      { rel: "canonical", href: `${SITE_URL}/` },
+      { rel: "preload", as: "image", href: mahadevHero, fetchPriority: "high" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          structuredData({
+            markets: MARKET_NAMES,
+            faq: faqItems(Boolean(APP_DOWNLOAD_URL)),
+            updatedAt: new Date().toISOString(),
+          }),
+        ),
+      },
     ],
   }),
   loader: () => getDashboard(),
@@ -75,6 +115,20 @@ export const Route = createFileRoute("/")({
 
 type ChartView = "jodi" | "pana" | "history";
 type MarketFilter = "all" | "day" | "night";
+
+// Market names used for the structured data list. They match the regular board.
+const MARKET_NAMES = [
+  "Kalyan",
+  "Milan Day",
+  "Milan Night",
+  "Rajdhani Day",
+  "Rajdhani Night",
+  "Madhur Day",
+  "Madhur Night",
+  "Time Bazar",
+  "Sridevi",
+  "Sridevi Night",
+];
 
 const navigation = [
   { label: "Markets", href: "#markets" },
@@ -296,7 +350,7 @@ function HomePage() {
     "Hello MAHADEV777, I need help with the market results.",
   );
   const callHref = callLink(callNumber);
-  const appDownloadUrl = (import.meta.env["VITE_APP_DOWNLOAD_URL"] as string | undefined) ?? "";
+  const appDownloadUrl = APP_DOWNLOAD_URL;
   const [appNotice, setAppNotice] = useState("");
   const handleDownload = (event: { preventDefault: () => void }) => {
     if (appDownloadUrl) return;
@@ -452,7 +506,11 @@ function HomePage() {
       <section className="relative isolate flex min-h-[560px] items-end overflow-hidden bg-brand-deep md:min-h-[600px] md:items-center">
         <img
           src={mahadevHero}
-          alt="Lord Mahadev meditating before the Himalayan sunrise"
+          alt="Lord Mahadev meditating before the Himalayan sunrise, the MAHADEV777 matka result banner"
+          width={1792}
+          height={1008}
+          fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 -z-20 size-full object-cover object-[62%_center]"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-deep/95 via-brand-deep/75 to-brand-deep/10" />
@@ -559,6 +617,7 @@ function HomePage() {
       </section>
 
       <section id="features" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <h2 className="sr-only">Why players use MAHADEV777 for live matka results</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {featureCards.map((feature, index) => {
             const Icon = feature.icon;
@@ -571,9 +630,9 @@ function HomePage() {
                 <span className="mb-3 grid size-10 place-items-center rounded-lg bg-gradient-to-br from-brand-gold/25 to-brand-gold/5 text-brand-brown ring-1 ring-brand-gold/25">
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
-                <h2 className="text-sm font-bold leading-snug text-card-foreground">
+                <h3 className="text-sm font-bold leading-snug text-card-foreground">
                   {feature.title}
-                </h2>
+                </h3>
                 <p className="mt-1.5 text-xs leading-5 text-muted-foreground">
                   {feature.description}
                 </p>
@@ -1157,33 +1216,7 @@ function HomePage() {
               Frequently asked questions
             </h2>
             <div className="mt-4 divide-y divide-border border-y border-border">
-              {[
-                {
-                  question: "Where do the results come from?",
-                  answer:
-                    "Each result, rate, and winner entry is read live from the official result feed. The page refreshes the data every 30 seconds.",
-                },
-                {
-                  question: "Can I bet, deposit money or withdraw a prize here?",
-                  answer:
-                    "No. This dashboard only displays results, charts, and rates. It has no betting, deposit, payment, or payout feature.",
-                },
-                {
-                  question: "Which markets are covered?",
-                  answer:
-                    "All active regular markets, the starline sessions, and the hourly jackpot board. The market board lists open and close times for each one.",
-                },
-                {
-                  question: "How do I get the app?",
-                  answer: appDownloadUrl
-                    ? "Tap any Download App button. The file downloads straight to your phone."
-                    : "Use a Download App button. The app file will be published there soon.",
-                },
-                {
-                  question: "How do I contact support?",
-                  answer: `Use the Call Now button or WhatsApp us at ${whatsappNumber ?? "the number shown in the header"}.`,
-                },
-              ].map((faq) => (
+              {faqItems(Boolean(appDownloadUrl)).map((faq) => (
                 <details key={faq.question} className="group py-4">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-brand-ink marker:hidden">
                     {faq.question}

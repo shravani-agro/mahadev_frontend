@@ -1,3 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /.netlify/
+
 User-agent: Googlebot
 Allow: /
 
@@ -10,5 +14,5 @@ Allow: /
 User-agent: facebookexternalhit
 Allow: /
 
-User-agent: *
-Allow: /
+Sitemap: https://mahadev777.net/sitemap.xml
+Host: https://mahadev777.net

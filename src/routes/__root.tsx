@@ -77,13 +77,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "MAHADEV777 | Live Matka Results & Charts" },
+      { title: "MAHADEV777 | Live Matka Result, Jodi Pana Chart & Game Rates" },
       {
         name: "description",
         content:
           "Live matka results, jodi and pana charts, starline sessions and game rates on MAHADEV777.",
       },
-      { property: "og:title", content: "MAHADEV777 | Live Matka Results & Charts" },
+      { name: "theme-color", content: "#24170F" },
+      { name: "application-name", content: "MAHADEV777" },
+      {
+        property: "og:title",
+        content: "MAHADEV777 | Live Matka Result, Jodi Pana Chart & Game Rates",
+      },
       {
         property: "og:description",
         content: "Live matka results, charts, starline sessions and game rates on MAHADEV777.",
@@ -106,6 +111,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", sizes: "192x192", href: "/favicon-192.png" },
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
       { rel: "shortcut icon", href: "/favicon.ico" },
+      { rel: "manifest", href: "/site.webmanifest" },
     ],
   }),
   shellComponent: RootShell,
@@ -116,7 +122,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
         <HeadContent />
       </head>

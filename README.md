@@ -72,3 +72,13 @@ never calls the API directly. The page refreshes every 30 seconds.
 
 Set `VITE_APP_DOWNLOAD_URL` to the public link of the app file (APK). Every
 Download App button uses it. Until it is set, the button shows a short notice.
+
+## SEO
+
+- `VITE_SITE_URL` sets the canonical host. The default is `https://mahadev777.net`.
+- Page title, description, keywords, Open Graph and Twitter tags live in `src/lib/seo.ts`
+  and `src/routes/index.tsx`.
+- JSON-LD (Organization, WebSite, WebPage, ItemList, FAQPage) is built from the
+  same FAQ list that the page shows.
+- `public/robots.txt`, `public/sitemap.xml` and `public/site.webmanifest` are static files.
+- `public/og-image.jpg` is the 1200x630 social preview image.
