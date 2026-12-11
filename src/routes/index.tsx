@@ -353,10 +353,15 @@ function HomePage() {
   const callHref = callLink(callNumber);
   const appDownloadUrl = APP_DOWNLOAD_URL;
   const [appNotice, setAppNotice] = useState("");
-  const handleDownload = (event: { preventDefault: () => void }) => {
-    if (appDownloadUrl) return;
-    event.preventDefault();
-    setAppNotice("The app download link is not ready yet. Please check back soon.");
+
+  const handleDownload = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!appDownloadUrl) {
+      event.preventDefault();
+      setAppNotice("App download is currently unavailable. Please try again later.");
+      return;
+    }
+
+    setAppNotice("");
   };
 
   const tickerItems = chartRows
@@ -564,11 +569,9 @@ function HomePage() {
                 className="btn-shine h-12 bg-gradient-to-r from-brand-gold via-amber-300 to-brand-gold px-5 font-bold text-brand-deep shadow-gold hover:brightness-105"
               >
                 <a
-                  href={
-                    appDownloadUrl ||
-                    "https://github.com/shravani-agro/mahadev_frontend/releases/latest/download/mahadev.apk"
-                  }
+                  href={appDownloadUrl || "#download"}
                   onClick={handleDownload}
+                  download
                 >
                   <Download aria-hidden="true" />
                   Download App

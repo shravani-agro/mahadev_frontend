@@ -6,7 +6,7 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 export const APP_DOWNLOAD_URL =
-  (import.meta.env["VITE_APP_DOWNLOAD_URL"] as string | undefined) ?? "";
+  (import.meta.env["VITE_APP_DOWNLOAD_URL"] as string | undefined) ?? "https://github.com/shravani-agro/mahadev_frontend/releases/latest/download/mahadev.apk";
 
 export const SITE_NAME = "MAHADEV777";
 
