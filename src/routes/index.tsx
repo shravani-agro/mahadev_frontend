@@ -563,8 +563,15 @@ function HomePage() {
                 size="lg"
                 className="btn-shine h-12 bg-gradient-to-r from-brand-gold via-amber-300 to-brand-gold px-5 font-bold text-brand-deep shadow-gold hover:brightness-105"
               >
-                <a href={appDownloadUrl || "https://github.com/shravani-agro/mahadev_frontend/releases/latest/download/mahadev.apk"} onClick={handleDownload}>
-                  <Download aria-hidden="true" /> Download App
+                <a
+                  href={
+                    appDownloadUrl ||
+                    "https://github.com/shravani-agro/mahadev_frontend/releases/latest/download/mahadev.apk"
+                  }
+                  onClick={handleDownload}
+                >
+                  <Download aria-hidden="true" />
+                  Download App
                 </a>
               </Button>
               <Button
@@ -666,12 +673,12 @@ function HomePage() {
               >
                 <span
                   className={`grid size-8 shrink-0 place-items-center rounded-full text-[11px] font-bold tabular-nums ${winner.rank === 1
-                      ? "bg-gradient-to-br from-brand-gold to-amber-200 text-brand-deep shadow-gold"
-                      : winner.rank === 2
-                        ? "bg-gradient-to-br from-slate-300 to-slate-100 text-brand-deep"
-                        : winner.rank === 3
-                          ? "bg-gradient-to-br from-amber-600/70 to-amber-400 text-brand-deep"
-                          : "bg-muted text-muted-foreground"
+                    ? "bg-gradient-to-br from-brand-gold to-amber-200 text-brand-deep shadow-gold"
+                    : winner.rank === 2
+                      ? "bg-gradient-to-br from-slate-300 to-slate-100 text-brand-deep"
+                      : winner.rank === 3
+                        ? "bg-gradient-to-br from-amber-600/70 to-amber-400 text-brand-deep"
+                        : "bg-muted text-muted-foreground"
                     }`}
                 >
                   {winner.rank}
@@ -788,8 +795,8 @@ function HomePage() {
                 aria-pressed={marketFilter === filter}
                 onClick={() => setMarketFilter(filter)}
                 className={`h-9 shrink-0 px-4 ${marketFilter === filter
-                    ? "bg-primary text-primary-foreground"
-                    : "border-border bg-card text-foreground hover:bg-accent"
+                  ? "bg-primary text-primary-foreground"
+                  : "border-border bg-card text-foreground hover:bg-accent"
                   }`}
               >
                 {label}
@@ -804,8 +811,8 @@ function HomePage() {
                 <article
                   key={market.id}
                   className={`gold-hairline lift card-rise flex flex-col rounded-xl border bg-card p-4 shadow-premium ${status.tone === "open"
-                      ? "border-emerald-300/70 ring-1 ring-emerald-200/50"
-                      : "border-border/80"
+                    ? "border-emerald-300/70 ring-1 ring-emerald-200/50"
+                    : "border-border/80"
                     }`}
                   style={{ animationDelay: "80ms" }}
                 >
@@ -886,8 +893,8 @@ function HomePage() {
                 <article
                   key={session.id}
                   className={`card-rise rounded-xl border p-4 transition-colors ${session.result
-                      ? "border-brand-gold/45 bg-brand-brown/80 shadow-gold"
-                      : "border-brand-gold/15 bg-brand-brown/40"
+                    ? "border-brand-gold/45 bg-brand-brown/80 shadow-gold"
+                    : "border-brand-gold/15 bg-brand-brown/40"
                     }`}
                 >
                   <span className="mb-3 grid size-8 place-items-center rounded-lg bg-gradient-to-br from-brand-gold/25 to-transparent text-brand-gold ring-1 ring-brand-gold/20">
@@ -1057,8 +1064,8 @@ function HomePage() {
                     size="sm"
                     onClick={() => setActiveChart(tab.id)}
                     className={`h-9 shrink-0 px-3 ${activeChart === tab.id
-                        ? "bg-brand-gold text-brand-deep hover:bg-brand-gold/90"
-                        : "border border-brand-cream/25 bg-transparent text-brand-cream hover:bg-brand-cream/10"
+                      ? "bg-brand-gold text-brand-deep hover:bg-brand-gold/90"
+                      : "border border-brand-cream/25 bg-transparent text-brand-cream hover:bg-brand-cream/10"
                       }`}
                   >
                     {tab.label}
@@ -1128,8 +1135,8 @@ function HomePage() {
                         <td className="px-4 py-4 sm:px-5">
                           <span
                             className={`inline-flex min-w-9 justify-center rounded px-1.5 py-0.5 font-display text-sm font-bold tracking-wider ${isRedJodi(row.jodi)
-                                ? "bg-rose-500/20 text-rose-300"
-                                : "text-brand-cream"
+                              ? "bg-rose-500/20 text-rose-300"
+                              : "text-brand-cream"
                               }`}
                           >
                             {row.jodi || "—"}
