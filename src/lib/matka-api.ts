@@ -5,7 +5,9 @@ import { createServerFn } from "@tanstack/react-start";
 import type { DashboardData, GameRate, Market, ResultRow, SystemSettings, Winner } from "./matka";
 
 export const API_BASE =
-  (import.meta.env["VITE_API_BASE"] as string | undefined) ?? "https://backend.dpsara777.com/api";
+  (typeof process !== "undefined" ? process.env["VITE_API_BASE"] : undefined) ??
+  (import.meta.env["VITE_API_BASE"] as string | undefined) ??
+  "https://backend.dpsara777.com/api";
 
 interface Envelope<T> {
   status?: string;
@@ -44,12 +46,18 @@ export const getDashboard = createServerFn({ method: "GET" }).handler(
       getJson<GameRate[] | Envelope<GameRate[]>>("/markets/global/game-rates"),
     ]);
 
+    const resolvedRates = Array.isArray(rates)
+      ? rates
+      : rates && Array.isArray(rates.data)
+        ? rates.data
+        : [];
+
     return {
       markets: Array.isArray(markets) ? markets : [],
       results: Array.isArray(results) ? results : [],
       winners: Array.isArray(winners) ? winners : [],
       settings: settings ?? null,
-      rates: Array.isArray(rates) ? rates : [],
+      rates: resolvedRates,
       fetchedAt: new Date().toISOString(),
     };
   },

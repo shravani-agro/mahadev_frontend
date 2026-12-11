@@ -333,10 +333,11 @@ function HomePage() {
   const filteredChartRows = useMemo(
     () =>
       chartRows
+        .filter((row) => activeChart === "history" || !row.is_starline)
         .filter((row) => !selectedDate || row.result_date === selectedDate)
         .filter((row) => selectedMarket === "all" || row.market_name === selectedMarket)
         .slice(0, 60),
-    [chartRows, selectedDate, selectedMarket],
+    [activeChart, chartRows, selectedDate, selectedMarket],
   );
 
   const declaredToday = regularMarkets.filter((market) =>
@@ -359,12 +360,12 @@ function HomePage() {
   };
 
   const tickerItems = chartRows
-    .filter((row) => /\d/.test(row.result))
+    .filter((row) => Boolean(row.result && /\d/.test(row.result)))
     .slice(0, 14)
-    .map((row) => ({
-      key: `${row.result_date}-${row.market_name}-${row.result}`,
+    .map((row, idx) => ({
+      key: `${row.result_date}-${row.market_name}-${row.session_label ?? ""}-${idx}`,
       name: row.market_name.toUpperCase(),
-      result: row.result,
+      result: row.result ?? "",
     }));
 
   const updatedAt = new Date(data.fetchedAt).toLocaleTimeString("en-IN", {
@@ -835,7 +836,7 @@ function HomePage() {
                   </p>
                   <div className="mt-auto flex items-center justify-between gap-2 rounded-lg bg-muted/60 px-2.5 py-2 pt-2">
                     <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-                      {market.result ? formatDate(today) : "Today"}
+                      {market.result && /\d/.test(market.result) && today ? formatDate(today) : "Today"}
                     </span>
                     <ResultChips market={market} />
                   </div>
@@ -1110,9 +1111,9 @@ function HomePage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredChartRows.map((row) => (
+                  {filteredChartRows.map((row, index) => (
                     <tr
-                      key={`${row.result_date}-${row.market_name}-${row.result}`}
+                      key={`${row.result_date}-${row.market_name}-${row.session_label ?? ""}-${index}`}
                       className="border-t border-brand-cream/10 transition-colors hover:bg-brand-cream/5"
                     >
                       <td className="whitespace-nowrap px-4 py-4 tabular-nums text-brand-cream/65 sm:px-5">
@@ -1120,6 +1121,11 @@ function HomePage() {
                       </td>
                       <th scope="row" className="px-4 py-4 font-semibold text-brand-cream sm:px-5">
                         {row.market_name}
+                        {row.session_label ? (
+                          <span className="ml-2 rounded bg-brand-gold/15 px-1.5 py-0.5 text-[10px] font-medium text-brand-gold">
+                            {row.session_label}
+                          </span>
+                        ) : null}
                       </th>
                       {activeChart !== "jodi" ? (
                         <td className="px-4 py-4 font-display font-bold tracking-wider text-brand-gold sm:px-5">
@@ -1146,7 +1152,7 @@ function HomePage() {
                       ) : null}
                       {activeChart === "history" ? (
                         <td className="whitespace-nowrap px-4 py-4 tabular-nums text-brand-cream/75 sm:px-5">
-                          {row.result}
+                          {row.result || "—"}
                         </td>
                       ) : null}
                     </tr>
@@ -1154,7 +1160,7 @@ function HomePage() {
                   {filteredChartRows.length === 0 ? (
                     <tr>
                       <td
-                        colSpan={6}
+                        colSpan={activeChart === "jodi" ? 3 : activeChart === "pana" ? 4 : 6}
                         className="px-5 py-10 text-center text-sm text-brand-cream/60"
                       >
                         No records for this date and market. Choose another date or clear the
@@ -1271,6 +1277,11 @@ function HomePage() {
               <Download className="size-4" aria-hidden="true" />
               Download App
             </a>
+            {appNotice ? (
+              <p className="text-xs font-medium text-brand-gold/90" role="status">
+                {appNotice}
+              </p>
+            ) : null}
           </div>
         </div>
         <div className="border-t border-brand-cream/10 px-4 py-4 text-center text-[11px] text-brand-cream/45">

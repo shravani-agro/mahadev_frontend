@@ -37,7 +37,7 @@ export interface ResultRow {
   market_name: string;
   result_date: string;
   session_label: string | null;
-  result: string;
+  result: string | null;
   is_starline: boolean;
 }
 
@@ -63,7 +63,7 @@ export interface SystemSettings {
 
 export interface GameRate {
   bet_type: string;
-  rate: string;
+  rate: string | number;
 }
 
 export interface DashboardData {
@@ -122,8 +122,13 @@ export interface DisplayRate {
 }
 
 export function displayRates(rates: GameRate[]): DisplayRate[] {
-  const toNumber = (value: string) => Number.parseFloat(value);
-  const sorted = [...rates].sort((a, b) => {
+  const toNumber = (value: string | number) =>
+    typeof value === "number" ? value : Number.parseFloat(value);
+  const canonicalSet = new Set(RATE_ORDER);
+  const filtered = rates.filter((rate) => canonicalSet.has(rate.bet_type));
+  const source = filtered.length > 0 ? filtered : rates;
+
+  const sorted = [...source].sort((a, b) => {
     const ai = RATE_ORDER.indexOf(a.bet_type);
     const bi = RATE_ORDER.indexOf(b.bet_type);
     return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
@@ -145,7 +150,8 @@ export function displayRates(rates: GameRate[]): DisplayRate[] {
 export function jackpotRate(rates: GameRate[]): string | null {
   const found = rates.find((rate) => rate.bet_type === "jackpot");
   if (!found) return null;
-  const numeric = Number.parseFloat(found.rate);
+  const numeric =
+    typeof found.rate === "number" ? found.rate : Number.parseFloat(found.rate);
   return Number.isFinite(numeric) ? formatRate(numeric) : null;
 }
 
@@ -172,10 +178,12 @@ export function timeRange(open: string | null, close: string | null): string {
 }
 
 export function isNightMarket(market: Market): boolean {
-  const raw = market.close_time ?? market.market_time ?? "";
-  const hours = Number.parseInt(raw.split(":")[0] ?? "", 10);
-  if (!Number.isFinite(hours)) return false;
-  return hours >= 18 || hours < 4;
+  const openHours = Number.parseInt((market.open_time ?? "").split(":")[0] ?? "", 10);
+  const closeRaw = market.close_time ?? market.market_time ?? "";
+  const closeHours = Number.parseInt(closeRaw.split(":")[0] ?? "", 10);
+  if (Number.isFinite(openHours) && (openHours >= 18 || openHours < 4)) return true;
+  if (Number.isFinite(closeHours) && (closeHours >= 20 || closeHours < 4)) return true;
+  return /\bnight\b/i.test(market.name);
 }
 
 export type StatusTone = "open" | "closed" | "waiting" | "holiday";
@@ -208,29 +216,53 @@ export interface ResultParts {
 export function splitResult(result: string | null | undefined): ResultParts {
   const empty: ResultParts = { openPanna: "", jodi: "", closePanna: "" };
   if (!result) return empty;
-  // Keep only digit groups: placeholder results such as "---" carry no data.
-  const parts = result
-    .split("-")
-    .map((part) => part.trim())
-    .filter((part) => /^\d+$/.test(part));
 
-  if (parts.length >= 3) {
-    return { openPanna: parts[0] ?? "", jodi: parts[1] ?? "", closePanna: parts[2] ?? "" };
+  const rawParts = result.split("-").map((part) => part.trim());
+  const isPanna = (s: string) => /^\d{3}$/.test(s);
+  const cleanJodi = (s: string) => {
+    if (!s || /^\*+$/.test(s)) return "";
+    if (/^\d{1,2}$/.test(s) || /^\d\*$|^\*\d$/.test(s)) return s;
+    return "";
+  };
+
+  if (rawParts.length >= 3) {
+    const p0 = rawParts[0] ?? "";
+    const p1 = rawParts[1] ?? "";
+    const p2 = rawParts[2] ?? "";
+    return {
+      openPanna: isPanna(p0) ? p0 : "",
+      jodi: cleanJodi(p1),
+      closePanna: isPanna(p2) ? p2 : "",
+    };
   }
+
+  const parts = rawParts.filter((part) => /^\d+$/.test(part));
+  if (parts.length === 0) return empty;
+
   if (parts.length === 2) {
     const first = parts[0] ?? "";
     const second = parts[1] ?? "";
-    if (first.length === 3) {
-      return { openPanna: first, jodi: `${first.slice(-1)}${second.slice(0, 1)}`, closePanna: "" };
+    if (isPanna(first) && /^\d$/.test(second)) {
+      return { openPanna: first, jodi: `${second}*`, closePanna: "" };
     }
-    if (second.length === 3) {
-      return { openPanna: "", jodi: `${first.slice(0, 1)}${first.slice(-1)}`, closePanna: second };
+    if (/^\d$/.test(first) && isPanna(second)) {
+      return { openPanna: "", jodi: `*${first}`, closePanna: second };
     }
-    return { ...empty, jodi: `${first.slice(-1)}${second.slice(-1)}` };
+    if (isPanna(first) && isPanna(second)) {
+      return { openPanna: first, jodi: "", closePanna: second };
+    }
+    if (isPanna(first) && /^\d{2}$/.test(second)) {
+      return { openPanna: first, jodi: second, closePanna: "" };
+    }
+    if (/^\d{2}$/.test(first) && isPanna(second)) {
+      return { openPanna: "", jodi: first, closePanna: second };
+    }
+    return { ...empty, jodi: `${first}${second}`.slice(0, 2) };
   }
+
   const single = parts[0] ?? "";
-  if (single.length === 3) return { ...empty, closePanna: single };
-  return { ...empty, jodi: single };
+  if (isPanna(single)) return { openPanna: single, jodi: "", closePanna: "" };
+  return { ...empty, jodi: cleanJodi(single) };
 }
 
 export function isRedJodi(jodi: string): boolean {
@@ -257,14 +289,15 @@ export function formatDate(value: string | null | undefined): string {
 }
 
 export function whatsappLink(number: string | null | undefined, message: string): string {
-  const digits = (number ?? "").replace(/[^0-9]/g, "");
-  if (!digits) return "#contact";
+  let digits = (number ?? "").replace(/[^0-9]/g, "");
+  if (!digits) return "#download";
+  if (digits.length === 10) digits = `91${digits}`;
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
 export function callLink(number: string | null | undefined): string {
   const digits = (number ?? "").replace(/[^0-9+]/g, "");
-  return digits ? `tel:${digits}` : "#contact";
+  return digits ? `tel:${digits}` : "#download";
 }
 
 export function uniqueMarketNames(rows: ResultRow[]): string[] {
