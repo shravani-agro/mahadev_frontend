@@ -35,6 +35,12 @@ export const SITE_KEYWORDS = [
   "jackpot result",
   "matka game rates",
   "satta matka",
+  "matka booking",
+  "matka play",
+  "matka booking app",
+  "kalyan matka app",
+  "kalyan result play",
+  "satta matka app",
 ];
 
 export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
@@ -129,6 +135,13 @@ export function structuredData({ markets, faq, updatedAt }: StructuredDataOption
           width: 512,
           height: 512,
         },
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: "+91-81431-75017",
+          contactType: "customer support",
+          areaServed: "IN",
+          availableLanguage: ["en", "hi"],
+        },
       },
       {
         "@type": "WebSite",
@@ -182,6 +195,81 @@ export function structuredData({ markets, faq, updatedAt }: StructuredDataOption
       },
     ],
   };
+}
+
+/** Breadcrumb list for any page, ready for a JSON-LD script tag. */
+export function breadcrumbList(trail: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: `${SITE_URL}${item.path}`,
+    })),
+  };
+}
+
+interface ContentPageOptions {
+  title: string;
+  description: string;
+  path: string;
+  breadcrumbName: string;
+  faq?: FaqItem[];
+  updatedAt?: string;
+}
+
+/**
+ * WebPage plus Breadcrumb and FAQ markup for the guide and policy pages, so
+ * search engines can read the page name, its place in the site and its answers.
+ */
+export function contentPageSchema({
+  title,
+  description,
+  path,
+  breadcrumbName,
+  faq,
+  updatedAt,
+}: ContentPageOptions) {
+  const url = `${SITE_URL}${path}`;
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: `${title} | ${SITE_NAME}`,
+      description,
+      inLanguage: "en-IN",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: OG_IMAGE,
+        width: Number(OG_IMAGE_WIDTH),
+        height: Number(OG_IMAGE_HEIGHT),
+      },
+      ...(updatedAt ? { dateModified: updatedAt } : {}),
+    },
+    breadcrumbList([
+      { name: SITE_NAME, path: "/" },
+      { name: breadcrumbName, path },
+    ]),
+  ];
+
+  if (faq && faq.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      mainEntity: faq.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    });
+  }
+
+  return { "@context": "https://schema.org", "@graph": graph };
 }
 
 /** Breadcrumb trail for a single market page. */

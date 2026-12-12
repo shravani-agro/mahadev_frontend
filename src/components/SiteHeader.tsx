@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Download, Flame, PhoneCall } from "lucide-react";
 
 import { APP_DOWNLOAD_URL } from "@/lib/seo";
+import { TrackedDownloadLink } from "@/components/TrackedDownloadLink";
 
 export const MAIN_NAV = [
   { label: "Markets", href: "/markets" },
@@ -51,19 +52,21 @@ export function SiteHeader({ active }: { active?: string }) {
           >
             <PhoneCall className="size-4" aria-hidden="true" /> Call Now
           </a>
-          <a
+          <TrackedDownloadLink
             href={APP_DOWNLOAD_URL}
+            source="header"
             className="btn-shine inline-flex h-9 items-center gap-2 rounded-md border border-brand-gold/60 bg-brand-gold/10 px-4 text-sm font-semibold text-brand-gold hover:bg-brand-gold/20"
           >
             <Download className="size-4" aria-hidden="true" /> Download App
-          </a>
+          </TrackedDownloadLink>
         </div>
-        <a
+        <TrackedDownloadLink
           href={APP_DOWNLOAD_URL}
+          source="header_mobile"
           className="inline-flex h-9 items-center gap-2 rounded-md bg-brand-gold px-3 text-xs font-bold text-brand-deep lg:hidden"
         >
           <Download className="size-4" aria-hidden="true" /> App
-        </a>
+        </TrackedDownloadLink>
       </div>
       <nav
         aria-label="Section navigation"

@@ -32,6 +32,7 @@ import {
 import { AppThemeShowcase } from "@/components/AppThemeShowcase";
 import { Button } from "@/components/ui/button";
 import { APP_DOWNLOAD_URL, faqItems, marketSlug } from "@/lib/seo";
+import { trackMahadevDownload } from "@/lib/track-download";
 import type { DashboardData } from "@/lib/matka";
 import {
   callLink,
@@ -305,6 +306,7 @@ export default function Dashboard({ initialData }: { initialData: DashboardData 
     }
 
     setAppNotice("");
+    trackMahadevDownload("website");
   };
 
   const tickerItems = chartRows

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Download, Flame } from "lucide-react";
 
 import { APP_DOWNLOAD_URL, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { TrackedDownloadLink } from "@/components/TrackedDownloadLink";
 
 const SITEMAP_LINKS = [
   { label: "All markets", href: "/markets" },
@@ -42,12 +43,13 @@ export function SiteFooter() {
               </Link>
             ))}
           </nav>
-          <a
+          <TrackedDownloadLink
             href={APP_DOWNLOAD_URL}
+            source="footer"
             className="inline-flex w-fit items-center gap-2 rounded-md border border-brand-gold/40 px-3 py-2 text-xs font-semibold text-brand-gold hover:bg-brand-gold/10"
           >
             <Download className="size-4" aria-hidden="true" /> Download App
-          </a>
+          </TrackedDownloadLink>
         </div>
       </div>
       <div className="border-t border-brand-cream/10 px-4 py-4 text-center text-[11px] text-brand-cream/45">
