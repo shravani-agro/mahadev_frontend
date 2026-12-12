@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Download, Flame } from "lucide-react";
 
 import { APP_DOWNLOAD_URL, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { GUIDE_PAGES, POLICY_PAGES } from "@/lib/seo-pages";
 import { TrackedDownloadLink } from "@/components/TrackedDownloadLink";
 
 const SITEMAP_LINKS = [
@@ -13,6 +14,7 @@ const SITEMAP_LINKS = [
   { label: "Winners", href: "/winners" },
   { label: "FAQs", href: "/faq" },
   { label: "About", href: "/about" },
+  { label: "Site map", href: "/site-map" },
 ];
 
 export function SiteFooter() {
@@ -35,7 +37,7 @@ export function SiteFooter() {
           </p>
           <p className="mt-2 text-xs text-brand-cream/45">{SITE_URL.replace(/^https?:\/\//, "")}</p>
         </div>
-        <div className="flex flex-col gap-3 md:items-end">
+        <div className="flex flex-col gap-5 md:items-end">
           <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-6 gap-y-2 text-xs font-medium text-brand-cream/70">
             {SITEMAP_LINKS.map((link) => (
               <Link key={link.href} href={link.href} className="hover:text-brand-gold">
@@ -52,7 +54,28 @@ export function SiteFooter() {
           </TrackedDownloadLink>
         </div>
       </div>
+
+      <div className="border-t border-brand-cream/10">
+        <nav
+          aria-label="Guides"
+          className="mx-auto flex max-w-7xl flex-wrap gap-x-5 gap-y-2 px-4 py-4 text-xs text-brand-cream/60 sm:px-6 lg:px-8"
+        >
+          {GUIDE_PAGES.map((page) => (
+            <Link key={page.href} href={page.href} className="hover:text-brand-gold">
+              {page.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+
       <div className="border-t border-brand-cream/10 px-4 py-4 text-center text-[11px] text-brand-cream/45">
+        <nav aria-label="Policy links" className="mb-2 flex flex-wrap justify-center gap-x-4 gap-y-1">
+          {POLICY_PAGES.map((page) => (
+            <Link key={page.href} href={page.href} className="hover:text-brand-gold">
+              {page.label}
+            </Link>
+          ))}
+        </nav>
         © {new Date().getFullYear()} {SITE_NAME} · Results are updated live · Information only
       </div>
     </footer>

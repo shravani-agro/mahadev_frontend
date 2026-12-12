@@ -1222,6 +1222,13 @@ export default function Dashboard({ initialData }: { initialData: DashboardData 
                 { href: "/winners", label: "Winners" },
                 { href: "/faq", label: "FAQs" },
                 { href: "/about", label: "About" },
+                { href: "/matka-booking", label: "Matka booking" },
+                { href: "/matka-play", label: "Matka play" },
+                { href: "/satta-matka-app", label: "Satta Matka app" },
+                { href: "/kalyan-matka-app", label: "Kalyan Matka app" },
+                { href: "/matka-booking-app", label: "Booking app" },
+                { href: "/how-to-read-matka-result", label: "How to read a result" },
+                { href: "/site-map", label: "Site map" },
               ].map((link) => (
                 <Link key={link.href} href={link.href} className="hover:text-brand-gold">
                   {link.label}
@@ -1244,6 +1251,18 @@ export default function Dashboard({ initialData }: { initialData: DashboardData 
           </div>
         </div>
         <div className="border-t border-brand-cream/10 px-4 py-4 text-center text-[11px] text-brand-cream/45">
+          <nav aria-label="Policy links" className="mb-2 flex flex-wrap justify-center gap-x-4 gap-y-1">
+            {[
+              { href: "/contact", label: "Contact" },
+              { href: "/privacy-policy", label: "Privacy policy" },
+              { href: "/terms", label: "Terms of use" },
+              { href: "/disclaimer", label: "Disclaimer" },
+            ].map((link) => (
+              <Link key={link.href} href={link.href} className="hover:text-brand-gold">
+                {link.label}
+              </Link>
+            ))}
+          </nav>
           © {new Date().getFullYear()} MAHADEV777 · Results are updated live · Information only
         </div>
       </footer>

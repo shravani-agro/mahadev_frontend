@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { APP_DOWNLOAD_URL, OG_IMAGE, SITE_NAME, breadcrumbList } from "@/lib/seo";
 import { ALL_SEO_PAGES } from "@/lib/seo-pages";
 
-const PATH = "/sitemap";
+const PATH = "/site-map";
 const TITLE = "Site Map – Every Page on MAHADEV777";
 const DESCRIPTION =
   "A plain list of every page on MAHADEV777: all market result pages, the chart room, starline, jackpot, game rates, winners, guides and policy pages.";
