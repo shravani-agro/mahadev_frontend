@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CalendarDays, ChevronRight, Clock3, Download, Flame, MessageCircle, PhoneCall } from "lucide-react";
+import { ArrowLeft, CalendarDays, ChevronRight, Clock3, Download, MessageCircle, PhoneCall } from "lucide-react";
 
 import { formatDate, formatTime, isRedJodi, marketStatus, splitResult, timeRange } from "@/lib/matka";
 import type { Market } from "@/lib/matka";
@@ -108,9 +108,13 @@ export default async function MarketResultPage({ params }: { params: Promise<{ m
       <header className="sticky top-0 z-50 border-b border-brand-gold/20 bg-brand-deep text-brand-cream shadow-premium">
         <div className="mx-auto flex min-h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link href="/" className="inline-flex shrink-0 items-center gap-2.5" aria-label="MAHADEV777 home">
-            <span className="grid size-10 place-items-center rounded-lg border border-brand-gold/40 bg-brand-gold/10 text-brand-gold">
-              <Flame className="size-6" strokeWidth={1.8} aria-hidden="true" />
-            </span>
+            <img
+              src="/logo.png"
+              alt="MAHADEV777 app icon"
+              width={40}
+              height={40}
+              className="size-10 rounded-lg border border-brand-gold/40 object-cover"
+            />
             <span className="leading-none">
               <span className="block font-display text-base font-bold tracking-[0.04em] text-brand-cream sm:text-lg">
                 MAHADEV<span className="text-brand-gold">777</span>

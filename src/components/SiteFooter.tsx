@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Download, Flame } from "lucide-react";
+import { Download } from "lucide-react";
 
 import { APP_DOWNLOAD_URL, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { GUIDE_PAGES, POLICY_PAGES } from "@/lib/seo-pages";
@@ -24,9 +24,13 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1fr_auto] lg:px-8">
         <div>
           <Link href="/" className="inline-flex items-center gap-2.5" aria-label={`${SITE_NAME} home`}>
-            <span className="grid size-10 place-items-center rounded-lg border border-brand-gold/40 bg-brand-gold/10 text-brand-gold">
-              <Flame className="size-6" strokeWidth={1.8} aria-hidden="true" />
-            </span>
+            <img
+              src="/logo.png"
+              alt="MAHADEV777 app icon"
+              width={40}
+              height={40}
+              className="size-10 rounded-lg border border-brand-gold/40 object-cover"
+            />
             <span className="font-display text-base font-bold tracking-[0.04em]">
               MAHADEV<span className="text-brand-gold">777</span>
             </span>
