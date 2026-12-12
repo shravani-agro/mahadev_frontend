@@ -1231,6 +1231,10 @@ export default function Dashboard({ initialData }: { initialData: DashboardData 
                 { href: "/kalyan-matka-app", label: "Kalyan Matka app" },
                 { href: "/matka-booking-app", label: "Booking app" },
                 { href: "/how-to-read-matka-result", label: "How to read a result" },
+                { href: "/matka-game", label: "Matka game" },
+                { href: "/satta-matka", label: "Satta Matka" },
+                { href: "/matka-app-review", label: "App review" },
+                { href: "/sara777", label: "Sara777" },
                 { href: "/site-map", label: "Site map" },
               ].map((link) => (
                 <Link key={link.href} href={link.href} className="hover:text-brand-gold">

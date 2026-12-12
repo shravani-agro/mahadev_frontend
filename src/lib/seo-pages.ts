@@ -53,6 +53,46 @@ export const GUIDE_PAGES: SeoPageLink[] = [
     label: "How to read a result",
     description: "Split any result into open panna, jodi and close panna with worked examples.",
   },
+  {
+    href: "/matka-game",
+    label: "Matka game guide",
+    description: "What the matka game is, the parts of a result, the common game types and the rates.",
+  },
+  {
+    href: "/satta-matka",
+    label: "Satta Matka guide",
+    description: "What Satta Matka is, how a market declares its number and how to read it.",
+  },
+  {
+    href: "/matka-app-review",
+    label: "Matka app review",
+    description: "Safety, features, alternatives and comparison for matka apps.",
+  },
+  {
+    href: "/matka-game-history",
+    label: "Matka game history",
+    description: "History of matka, the draw and how to read historical number charts.",
+  },
+  {
+    href: "/indian-number-games",
+    label: "Indian number games",
+    description: "How Indian number games like matka work, with probability basics.",
+  },
+  {
+    href: "/sara777",
+    label: "Sara777 information",
+    description: "What Sara777 and dpsara777 mean and how the result feed reaches the dashboard.",
+  },
+  {
+    href: "/matka-rates-guide",
+    label: "Matka rates guide",
+    description: "What matka game rates mean and how the multiples work.",
+  },
+  {
+    href: "/android-matka-app",
+    label: "Android matka app",
+    description: "Download, install and safety checks for the MAHADEV777 Android app.",
+  },
 ];
 
 export const POLICY_PAGES: SeoPageLink[] = [
