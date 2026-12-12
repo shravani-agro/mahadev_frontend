@@ -3,6 +3,7 @@ import { Trophy } from "lucide-react";
 
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { PageSchema } from "@/components/PageSchema";
 import { formatMoney } from "@/lib/matka";
 import { getDashboard } from "@/lib/matka-data";
 import { OG_IMAGE, SITE_NAME } from "@/lib/seo";
@@ -35,6 +36,7 @@ export default async function WinnersPage() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <SiteHeader active="/winners" />
+      <PageSchema name="Winners" path="/winners" />
 
       <section className="gold-glow bg-brand-deep py-12 text-brand-cream">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

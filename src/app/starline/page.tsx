@@ -3,6 +3,7 @@ import { Sparkles } from "lucide-react";
 
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { PageSchema } from "@/components/PageSchema";
 import { formatTime, timeRange } from "@/lib/matka";
 import { getDashboard } from "@/lib/matka-data";
 import { OG_IMAGE, SITE_NAME } from "@/lib/seo";
@@ -52,6 +53,7 @@ export default async function StarlinePage() {
     <main className="min-h-screen bg-background text-foreground">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SiteHeader active="/starline" />
+      <PageSchema name="Starline results" path="/starline" />
 
       <section className="gold-glow bg-brand-deep py-12 text-brand-cream">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

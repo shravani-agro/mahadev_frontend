@@ -61,12 +61,45 @@ export function marketPageUrl(name: string): string {
   return `${SITE_URL}/result/${marketSlug(name)}`;
 }
 
-export function marketTitle(name: string): string {
-  return `${name} Result Today – Live Jodi & Pana Chart`;
+/** Short day label for the current date in India, for example "12 Dec". */
+export function istDayLabel(date = new Date()): string {
+  return date.toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    timeZone: "Asia/Kolkata",
+  });
+}
+
+export function marketTitle(name: string, dateLabel?: string): string {
+  return dateLabel
+    ? `${name} Result Today ${dateLabel} – Jodi Chart`
+    : `${name} Result Today – Live Jodi & Pana Chart`;
 }
 
 export function marketDescription(name: string): string {
   return `Check the live ${name} matka result today on MAHADEV777: open panna, jodi and close panna, market open and close time, and the last 20 declared results for ${name}.`;
+}
+
+/** Questions under a market result page, also used for the FAQPage markup. */
+export function marketFaq(name: string, openTime: string, closeTime: string): FaqItem[] {
+  return [
+    {
+      question: `What time is the ${name} result?`,
+      answer: `${name} opens at ${openTime} and closes at ${closeTime}. The result is declared a few minutes after the close. This page shows the live status, so you know if the number is out.`,
+    },
+    {
+      question: `How do I read the ${name} jodi?`,
+      answer: `The ${name} jodi is the middle two digits of the full result. If the result is 467-79-239, the open panna is 467, the jodi is 79 and the close panna is 239.`,
+    },
+    {
+      question: `Where can I see old ${name} results?`,
+      answer: `The last 20 declared ${name} results are in the table on this page, with the date, the open panna, the jodi and the close panna.`,
+    },
+    {
+      question: `Does MAHADEV777 take a ${name} booking?`,
+      answer: `No. This page shows the declared ${name} result and the record only. It takes no stake, deposit or payment.`,
+    },
+  ];
 }
 
 export interface FaqItem {
@@ -254,6 +287,52 @@ export function contentPageSchema({
     breadcrumbList([
       { name: SITE_NAME, path: "/" },
       { name: breadcrumbName, path },
+    ]),
+  ];
+
+  if (faq && faq.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      mainEntity: faq.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    });
+  }
+
+  return { "@context": "https://schema.org", "@graph": graph };
+}
+
+/** WebPage, Breadcrumb and FAQ markup for a single market result page. */
+export function marketPageSchema(
+  name: string,
+  { faq, updatedAt }: { faq?: FaqItem[]; updatedAt?: string } = {},
+) {
+  const url = marketPageUrl(name);
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: marketTitle(name),
+      description: marketDescription(name),
+      inLanguage: "en-IN",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: OG_IMAGE,
+        width: Number(OG_IMAGE_WIDTH),
+        height: Number(OG_IMAGE_HEIGHT),
+      },
+      ...(updatedAt ? { dateModified: updatedAt } : {}),
+    },
+    breadcrumbList([
+      { name: SITE_NAME, path: "/" },
+      { name: "All markets", path: "/markets" },
+      { name: `${name} result`, path: `/result/${marketSlug(name)}` },
     ]),
   ];
 

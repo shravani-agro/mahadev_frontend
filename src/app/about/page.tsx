@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { PageSchema } from "@/components/PageSchema";
 import { APP_DOWNLOAD_URL, OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const TITLE = "About MAHADEV777 – Live Matka Result Dashboard";
@@ -47,6 +48,7 @@ export default function AboutPage() {
     <main className="min-h-screen bg-background text-foreground">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SiteHeader active="/about" />
+      <PageSchema name="About MAHADEV777" path="/about" />
 
       <section className="gold-glow bg-brand-deep py-12 text-brand-cream">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

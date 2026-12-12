@@ -3,6 +3,7 @@ import { ChevronRight } from "lucide-react";
 
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { PageSchema } from "@/components/PageSchema";
 import { APP_DOWNLOAD_URL, OG_IMAGE, SITE_NAME, faqItems } from "@/lib/seo";
 
 const TITLE = "MAHADEV777 FAQ – Results, Charts and Rates";
@@ -63,6 +64,7 @@ export default function FaqPage() {
     <main className="min-h-screen bg-background text-foreground">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SiteHeader active="/faq" />
+      <PageSchema name="Frequently asked questions" path="/faq" />
 
       <section className="gold-glow bg-brand-deep py-12 text-brand-cream">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

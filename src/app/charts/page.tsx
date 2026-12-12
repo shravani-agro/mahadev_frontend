@@ -3,6 +3,7 @@ import { CalendarDays, ChartLine } from "lucide-react";
 
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { PageSchema } from "@/components/PageSchema";
 import { formatDate, isRedJodi, splitResult } from "@/lib/matka";
 import { getDashboard } from "@/lib/matka-data";
 import { OG_IMAGE, SITE_NAME } from "@/lib/seo";
@@ -38,6 +39,7 @@ export default async function ChartsPage() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <SiteHeader active="/charts" />
+      <PageSchema name="Jodi and pana chart" path="/charts" />
 
       <section className="gold-glow bg-brand-deep py-12 text-brand-cream">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

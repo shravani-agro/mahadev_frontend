@@ -3,6 +3,7 @@ import { Clock3, ShieldCheck, Trophy } from "lucide-react";
 
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { PageSchema } from "@/components/PageSchema";
 import { jackpotRate, timeRange } from "@/lib/matka";
 import { getDashboard } from "@/lib/matka-data";
 import { OG_IMAGE, SITE_NAME } from "@/lib/seo";
@@ -39,6 +40,7 @@ export default async function JackpotPage() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <SiteHeader active="/jackpot" />
+      <PageSchema name="Jackpot board" path="/jackpot" />
 
       <section className="gold-glow bg-brand-deep py-12 text-brand-cream">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

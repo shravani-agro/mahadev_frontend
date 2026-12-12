@@ -6,14 +6,17 @@ import { ArrowLeft, CalendarDays, ChevronRight, Clock3, Download, Flame, Message
 import { formatDate, formatTime, isRedJodi, marketStatus, splitResult, timeRange } from "@/lib/matka";
 import type { Market } from "@/lib/matka";
 import { getDashboard, regularMarkets } from "@/lib/matka-data";
+import { SiteFooter } from "@/components/SiteFooter";
 import {
   APP_DOWNLOAD_URL,
   OG_IMAGE,
   OG_IMAGE_ALT,
   SITE_NAME,
   SITE_URL,
-  marketBreadcrumb,
+  istDayLabel,
   marketDescription,
+  marketFaq,
+  marketPageSchema,
   marketPageUrl,
   marketSlug,
   marketTitle,
@@ -45,7 +48,7 @@ export async function generateMetadata({
     return { title: "Market not found", robots: { index: false, follow: false } };
   }
 
-  const title = marketTitle(market.name);
+  const title = marketTitle(market.name, istDayLabel());
   const description = marketDescription(market.name);
   const url = marketPageUrl(market.name);
 
@@ -95,9 +98,8 @@ export default async function MarketResultPage({ params }: { params: Promise<{ m
     hour12: true,
   });
 
-  const jsonLd = {
-    ...marketBreadcrumb(market.name),
-  };
+  const faq = marketFaq(market.name, formatTime(market.open_time), formatTime(market.close_time));
+  const jsonLd = marketPageSchema(market.name, { faq, updatedAt: data.fetchedAt });
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -277,6 +279,37 @@ export default async function MarketResultPage({ params }: { params: Promise<{ m
         </div>
       </section>
 
+      <section className="border-y border-border/70 bg-background py-12">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display text-2xl font-semibold text-brand-ink">{market.name} result questions</h2>
+          <dl className="mt-5 divide-y divide-border/70 border-y border-border/70">
+            {faq.map((item) => (
+              <div key={item.question} className="py-4">
+                <dt className="font-semibold text-brand-ink">
+                  <h3 className="text-base font-semibold">{item.question}</h3>
+                </dt>
+                <dd className="mt-1.5 max-w-3xl text-sm leading-6 text-muted-foreground">{item.answer}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-5 text-sm text-muted-foreground">
+            Read the{" "}
+            <Link href="/matka-booking" className="font-semibold text-brand-brown hover:underline">
+              matka booking guide
+            </Link>
+            , the{" "}
+            <Link href="/charts" className="font-semibold text-brand-brown hover:underline">
+              jodi and pana chart
+            </Link>{" "}
+            or the{" "}
+            <Link href="/rates" className="font-semibold text-brand-brown hover:underline">
+              game rates
+            </Link>{" "}
+            next.
+          </p>
+        </div>
+      </section>
+
       <section className="border-y border-border/70 bg-brand-cream py-12">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-display text-2xl font-semibold text-brand-ink">Other market results</h2>
@@ -328,13 +361,7 @@ export default async function MarketResultPage({ params }: { params: Promise<{ m
         </p>
       </section>
 
-      <footer className="gold-glow bg-brand-deep text-brand-cream">
-        <div className="gold-rule" aria-hidden="true" />
-        <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-8 text-xs text-brand-cream/60 sm:px-6 lg:px-8">
-          <p>MAHADEV777 · Live market results, charts and rates · Information only.</p>
-          <p>Results refresh automatically from the official result feed.</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
