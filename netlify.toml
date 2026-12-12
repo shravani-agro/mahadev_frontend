@@ -1,9 +1,11 @@
-# Netlify build settings for this TanStack Start app.
-# The adapter plugin (@netlify/vite-plugin-tanstack-start) writes the server
-# function, and the browser assets go to dist/client.
+# Netlify build settings for this Next.js app.
 [build]
-  command = "vite build"
-  publish = "dist/client"
+  command = "npm run build"
+  publish = ".next"
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Next.js runtime: server rendering, image handling and route caching.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

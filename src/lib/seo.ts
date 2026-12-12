@@ -2,11 +2,13 @@
 // and the JSON-LD block so the two never drift apart.
 
 export const SITE_URL = (
-  (import.meta.env["VITE_SITE_URL"] as string | undefined) ?? "https://mahadev777.net"
+  process.env.NEXT_PUBLIC_SITE_URL ?? process.env.VITE_SITE_URL ?? "https://mahadev777.net"
 ).replace(/\/$/, "");
 
 export const APP_DOWNLOAD_URL =
-  (import.meta.env["VITE_APP_DOWNLOAD_URL"] as string | undefined) ?? "https://github.com/shravani-agro/mahadev_frontend/releases/latest/download/mahadev.apk";
+  process.env.NEXT_PUBLIC_APP_DOWNLOAD_URL ??
+  process.env.VITE_APP_DOWNLOAD_URL ??
+  "https://github.com/shravani-agro/mahadev_frontend/releases/latest/download/mahadev.apk";
 
 export const SITE_NAME = "MAHADEV777";
 
@@ -33,12 +35,33 @@ export const SITE_KEYWORDS = [
   "jackpot result",
   "matka game rates",
   "satta matka",
-].join(", ");
+];
 
 export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 export const OG_IMAGE_WIDTH = "1200";
 export const OG_IMAGE_HEIGHT = "630";
 export const OG_IMAGE_ALT = "MAHADEV777 live matka result dashboard with jodi and pana charts";
+
+/** Stable URL part for a market name, for example "Milan Night" -> "milan-night". */
+export function marketSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export function marketPageUrl(name: string): string {
+  return `${SITE_URL}/result/${marketSlug(name)}`;
+}
+
+export function marketTitle(name: string): string {
+  return `${name} Result Today – Live Jodi & Pana Chart`;
+}
+
+export function marketDescription(name: string): string {
+  return `Check the live ${name} matka result today on MAHADEV777: open panna, jodi and close panna, market open and close time, and the last 20 declared results for ${name}.`;
+}
 
 export interface FaqItem {
   question: string;
@@ -142,7 +165,7 @@ export function structuredData({ markets, faq, updatedAt }: StructuredDataOption
           "@type": "ListItem",
           position: index + 1,
           name: `${name} result`,
-          url: `${pageUrl}#markets`,
+          url: marketPageUrl(name),
         })),
       },
       {
@@ -157,6 +180,18 @@ export function structuredData({ markets, faq, updatedAt }: StructuredDataOption
           },
         })),
       },
+    ],
+  };
+}
+
+/** Breadcrumb trail for a single market page. */
+export function marketBreadcrumb(name: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "MAHADEV777", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: `${name} result`, item: marketPageUrl(name) },
     ],
   };
 }

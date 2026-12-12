@@ -1,9 +1,11 @@
 import { useEffect, useState, type MouseEventHandler } from "react";
 import { Download, Moon, ShieldCheck, Smartphone, Sparkles, Sun, Zap } from "lucide-react";
 
-import darkThemeImg from "@/assets/dark-theme.jpeg";
-import lightThemeImg from "@/assets/light-theme.jpeg";
 import { Button } from "@/components/ui/button";
+
+// App screenshots served from /public/images.
+const darkThemeImg = "/images/dark-theme.jpeg";
+const lightThemeImg = "/images/light-theme.jpeg";
 
 interface AppThemeShowcaseProps {
   appDownloadUrl: string;
