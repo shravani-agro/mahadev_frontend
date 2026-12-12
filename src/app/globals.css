@@ -73,8 +73,8 @@
   --color-brand-gold: var(--brand-gold);
   --color-brand-cream: var(--brand-cream);
   --color-brand-paper: var(--brand-paper);
-  --font-display: "Cinzel", Georgia, serif;
-  --font-sans: "DM Sans", "Noto Sans Devanagari", sans-serif;
+  --font-display: var(--font-cinzel), Georgia, serif;
+  --font-sans: var(--font-dm-sans), var(--font-noto-devanagari), sans-serif;
   --shadow-premium:
     0 24px 50px -30px oklch(0.19 0.035 55 / 0.5), 0 4px 14px -8px oklch(0.19 0.035 55 / 0.18);
   --shadow-gold: 0 22px 55px -26px oklch(0.74 0.14 84 / 0.6);

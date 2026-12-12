@@ -9,6 +9,21 @@ export interface SeoPageLink {
 
 export const GUIDE_PAGES: SeoPageLink[] = [
   {
+    href: "/matka-result-time",
+    label: "Matka result time table",
+    description: "Open and close time for every market, and when the result is declared.",
+  },
+  {
+    href: "/jodi-chart-guide",
+    label: "Jodi chart guide",
+    description: "How to read the jodi chart, including the red jodi for double and cut numbers.",
+  },
+  {
+    href: "/starline-result-guide",
+    label: "Starline result guide",
+    description: "How the Starline sessions work and where each result is declared.",
+  },
+  {
     href: "/matka-booking",
     label: "Matka booking guide",
     description: "How a booking is placed, what open panna, jodi and close panna mean, and where the result appears.",

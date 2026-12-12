@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Cinzel, DM_Sans, Noto_Sans_Devanagari } from "next/font/google";
 
 import {
   OG_IMAGE,
@@ -13,6 +14,27 @@ import {
 } from "@/lib/seo";
 
 import "./globals.css";
+
+// Self-hosted fonts: no request to fonts.googleapis.com, so the first screen
+// paints sooner and the layout does not shift when the font arrives.
+const cinzel = Cinzel({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-cinzel",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const notoDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari", "latin"],
+  variable: "--font-noto-devanagari",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -83,15 +105,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&family=DM+Sans:wght@400..700&family=Noto+Sans+Devanagari:wght@400..600&display=swap"
-        />
-      </head>
+    <html
+      lang="en-IN"
+      className={`${cinzel.variable} ${dmSans.variable} ${notoDevanagari.variable}`}
+    >
       <body>{children}</body>
     </html>
   );
